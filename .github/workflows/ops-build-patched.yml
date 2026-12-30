@@ -2,6 +2,9 @@ name: Ops build patched Uptime Kuma
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - ops/2.5.13-cve
 
 permissions:
   contents: read
