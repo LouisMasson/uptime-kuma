@@ -24,7 +24,11 @@ ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=1
 COPY --chown=node:node .npmrc .npmrc
 COPY --chown=node:node package.json package.json
 COPY --chown=node:node package-lock.json package-lock.json
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev && \
+    rm -rf /app/node_modules/@louislam/sqlite3/node_modules/tar \
+           /app/node_modules/@mapbox/node-pre-gyp/node_modules/tar \
+           /app/node_modules/cacache/node_modules/tar \
+           /app/node_modules/node-gyp/node_modules/tar
 COPY . .
 COPY --chown=node:node --from=build_healthcheck /app/extra/healthcheck /app/extra/healthcheck
 RUN mkdir ./data
