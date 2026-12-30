@@ -54,10 +54,13 @@ class MongodbMonitorType extends MonitorType {
      * @returns {Promise<(string[] | object[] | object)>} Response from server
      */
     async runMongodbCommand(connectionString, command) {
-        let client = await MongoClient.connect(connectionString);
-        let result = await client.db().command(command);
-        await client.close();
-        return result;
+        const client = new MongoClient(connectionString);
+        await client.connect();
+        try {
+            return await client.db().command(command);
+        } finally {
+            await client.close();
+        }
     }
 }
 
